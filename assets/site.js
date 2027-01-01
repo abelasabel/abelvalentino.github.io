@@ -141,17 +141,54 @@ document.querySelectorAll('.cur').forEach(function(c){
   });
   c.parentNode.insertBefore(box, c); show(id ? 'idr' : 'usd');
 });
+document.querySelectorAll('.said').forEach(function(s){ if (phone.matches) { s.tabIndex = 0; s.setAttribute('role', 'group'); s.setAttribute('aria-label', document.documentElement.lang === 'id' ? 'Kutipan' : 'Quotes'); } });
 if ($('setup')) {
   $('setup').open = !phone.matches;
   phone.addEventListener('change', function(){ $('setup').open = !phone.matches; });
 }
+
+// ---------------------------------------------------------------- email
+// On a computer, a plain email link does nothing when no email app is set up.
+// So every email button opens a small window: Gmail, the email app, or copy. Phones go straight to the email app.
+var ML = document.documentElement.lang === 'id'
+  ? { t: 'Email saya', g: 'Buka di Gmail', a: 'Pakai aplikasi email', c: 'Salin alamat email', m: 'Salin isi pesannya', d: 'Tersalin', x: 'Tutup' }
+  : { t: 'Email me', g: 'Open in Gmail', a: 'Use your email app', c: 'Copy the address', m: 'Copy the message', d: 'Copied', x: 'Close' };
+var mbox = null;
+function mailTo(href){
+  var u = new URL(href), to = decodeURIComponent(u.pathname), q = function(k){ var m = u.search.match(new RegExp('[?&]' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+  var su = q('subject'), body = q('body');
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || !window.HTMLDialogElement) { location.href = href; return; }
+  if (!mbox) {
+    mbox = document.createElement('dialog'); mbox.className = 'mbox'; mbox.setAttribute('aria-labelledby', 'mb-t');
+    mbox.innerHTML = '<h2 id="mb-t"></h2><p class="mb-to"></p><pre tabindex="0"></pre><div class="mb-b"><a class="btn mb-g" target="_blank" rel="noopener"></a><a class="btn mb-a" data-go="1"></a><button class="btn mb-c" type="button"></button></div><button class="mb-x" type="button"></button>';
+    document.body.appendChild(mbox);
+    mbox.addEventListener('click', function(e){ if (e.target === mbox) mbox.close(); });
+    mbox.querySelector('.mb-x').addEventListener('click', function(){ mbox.close(); });
+    mbox.querySelector('.mb-c').addEventListener('click', function(){
+      var b = this, old = b.textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.text).then(function(){ b.textContent = ML.d; setTimeout(function(){ b.textContent = old; }, 1800); }, function(){});
+    });
+  }
+  var $m = function(s){ return mbox.querySelector(s); };
+  $m('h2').textContent = ML.t; $m('.mb-to').textContent = to; $m('.mb-x').textContent = ML.x;
+  $m('pre').textContent = body.trim(); $m('pre').hidden = !body;
+  $m('.mb-g').textContent = ML.g; $m('.mb-g').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + (body ? '&body=' + encodeURIComponent(body) : '');
+  $m('.mb-a').textContent = ML.a; $m('.mb-a').href = href;
+  $m('.mb-c').textContent = body ? ML.m : ML.c; $m('.mb-c').dataset.text = body ? body.trim() : to;
+  mbox.showModal();
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+  if (!a || a.dataset.go) return;
+  e.preventDefault(); mailTo(a.href);
+});
 
 // ---------------------------------------------------------------- quote form, copy button
 var form = $('quote');
 if (form) form.addEventListener('submit', function(e){
   e.preventDefault();
   var lines = [].filter.call(form.elements, function(f){ return f.name && f.value; }).map(function(f){ return f.name + ': ' + f.value; });
-  location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(AV.hi + '\n\n' + lines.join('\n') + '\n\n');
+  mailTo('mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(AV.hi + '\n\n' + lines.join('\n') + '\n\n'));
 });
 document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click', function(){
   var old = b.textContent, done = function(){ b.textContent = b.dataset.done; setTimeout(function(){ b.textContent = old; }, 1800); };
