@@ -376,7 +376,13 @@ p{text-wrap:pretty}
 .ln[aria-pressed=true]::before{border:solid currentColor;border-width:0 6px}
 .ln::after{content:"";position:absolute;left:0;bottom:0;height:7px;width:var(--w,0%);background:#fff}
 .ln:hover span{text-decoration:underline;text-underline-offset:4px}
-.stage .lines{margin:18px 0 20px}
+.stage .lines,.fan .lines{margin:18px 0 20px}
+.brandv{background:#2F2B3E;color:#fff}.brandv .lines{grid-template-columns:repeat(3,minmax(0,1fr));margin:44px 0 0}.brandv .ln{padding:20px 20px 24px;font-size:22px}.brandv .by{margin:24px 0 28px;font-size:18px;line-height:1.45;font-weight:500;max-width:44em}.brandv .btn{--b:#C9C3E6;--f:var(--dark)}
+@media (max-width:900px){.brandv .lines{grid-template-columns:minmax(0,1fr);margin-top:30px}}
+.fan{background:#FFC83D;color:var(--dark)}.fd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 48px;align-items:start;margin-top:44px}
+.fd .t{font-weight:750;font-size:22px}.fn{margin-top:6px;font-size:clamp(34px,4vw,60px);line-height:1;font-weight:900;font-stretch:112%;letter-spacing:-.03em;text-wrap:balance}.fd .desc{margin-top:16px;font-size:20px;line-height:1.45;max-width:30em}.fd .by{font-size:17px;line-height:1.45;font-weight:550}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ln [lang=ja]{line-height:1.4;word-break:auto-phrase}
+@media (max-width:900px){.fd{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}}
 .stage .pics{align-self:start}.stage .ths{align-items:start}.stage .th{height:auto}.stage .th img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 @media (min-width:761px){#n-hear{min-width:190px;text-align:center}}
 /* the game behind the voice */
