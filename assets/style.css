@@ -294,7 +294,7 @@ p{text-wrap:pretty}
 @media (max-width:1000px){.vx-b{gap:18px 20px;padding:20px 22px}.vx-b p{font-size:18px}.vx-b .btn{padding:12px 13px;font-size:16px;font-stretch:88%}}
 @media (max-width:760px){
 .vx{padding:22px 0 0}.vx .in{min-height:0;padding-inline:0}
-.vx h1{padding-inline:var(--pad);font-size:30.2vw;font-stretch:70%;letter-spacing:-.005em;line-height:.82}
+.vx h1{padding-inline:var(--pad);font-size:30vw;font-stretch:68%;letter-spacing:.012em;line-height:.82}
 .vx-s{padding-inline:var(--pad);margin-top:16px;font-size:20px}
 .vx-c{position:static;align-self:center;width:min(70vw,320px);height:min(76vw,348px);margin-top:6px}
 .vx-b{flex-wrap:wrap;padding:20px var(--pad) 24px}.vx-b div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%;gap:10px}.vx-b .btn{padding:14px 2px;font-size:17px;font-stretch:88%;text-align:center}
@@ -370,7 +370,7 @@ p{text-wrap:pretty}
 .lead .intro p{font-size:20px}
 .serv{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:34px}.serv div{padding-top:14px}.serv dt{font-size:25px;font-stretch:108%}
 .top .in{padding-block:10px 4px}
-.word{height:136px}
+.word{height:max(136px,38.9cqw)}
 .word span{line-height:.76}
 .hero .in{padding-top:12px;padding-bottom:52px}
 .hear{width:100%;text-align:center;font-size:21px;padding:17px 20px}
