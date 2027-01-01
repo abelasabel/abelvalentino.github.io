@@ -10,15 +10,16 @@ if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(
 
 // ---------------------------------------------------------------- player
 var dock = $('dock'), dockIf = $('dock-if'), opener = null;
-function playDock(id, title, start, btn){
-  if ($('reel-audio')) $('reel-audio').pause();
-  dockIf.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&start=' + (start || 0);
+function playDock(id, title, start, btn, end){
+  stopLine(); if ($('reel-audio')) $('reel-audio').pause();
+  dockIf.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&start=' + (start || 0) + (end ? '&end=' + end : '');
+  speak(end ? end - start : 60);
   // "Budi Raynar, Troublemaker 2" becomes a big Budi and a small Troublemaker 2
   var cut = title.indexOf(', '), who = (cut < 0 ? title : title.slice(0, cut)).split(' ')[0];
   $('dock-n').textContent = who; $('dock-n').className = 'r-' + who.toLowerCase();
   $('dock-t').textContent = cut < 0 ? '' : title.slice(cut + 2); dock.hidden = false; opener = btn; bar();
 }
-if (dock) $('dock-x').addEventListener('click', function(){ dock.hidden = true; dockIf.src = 'about:blank'; if (opener) opener.focus({ preventScroll: true }); bar(); });
+if (dock) $('dock-x').addEventListener('click', function(){ dock.hidden = true; dockIf.src = 'about:blank'; speak(0); if (opener) opener.focus({ preventScroll: true }); bar(); });
 
 // ---------------------------------------------------------------- volume
 var vol = $('vol'), word = $('word'), current = '', V = AV.voices, touched = false, raf = 0;
@@ -36,7 +37,10 @@ function setVolume(v){
   var t = phone.matches ? 32 : 38;
   root.setProperty('--fill', 'calc(' + t + 'px + (100% - ' + 2 * t + 'px) * ' + (v / 100) + ')');
   if (k === current) return;
-  current = k; word.textContent = o.word;
+  stopLine(); current = k;
+  // Budi's lines are there from the start. Others take over once the slider rests on them, so the page does not jump while it passes by.
+  if (touched) showLines(); else if (!$('n-lines').dataset.v) mountLines($('n-lines'), 'budi');
+  word.innerHTML = o.word.split('').map(function(c){ return '<i>' + c + '</i>'; }).join('');
   // Android phones buzz a little harder for louder voices.
   if (touched && navigator.vibrate) navigator.vibrate({ archie: 6, kosho: 14, farid: 26, budi: [30, 25, 45] }[k]);
   root.setProperty('--bg', o.bg); root.setProperty('--ink', o.ink);
@@ -47,13 +51,75 @@ function setVolume(v){
   $('n-feel').textContent = o.feel; $('n-name').textContent = o.name;
   $('n-part').textContent = o.part; $('n-desc').textContent = o.desc;
   var hear = AV.hear + ' ' + (k === 'budi' ? 'Budi' : o.word);
-  $('n-hear').hidden = !o.id; $('n-hear').textContent = hear;
-  $('n-see').hidden = !!o.id; if (o.see) $('n-see').href = o.see;
+  var can = o.id || LINES[k]; $('n-hear').hidden = !can; $('n-hear').textContent = hear;
+  $('n-see').hidden = !!can; if (o.see) $('n-see').href = o.see;
+  $('n-pic').setAttribute('aria-label', can ? hear : $('n-see').textContent); $('n-pic').classList.toggle('see', !can);
+  var pic = P + 'img/' + o.pic + '.webp', im = $('n-pic').firstElementChild; if (im.getAttribute('src') !== pic) im.src = pic;
   $('n-link').href = o.link; $('n-link').textContent = o.linkText;
-  $('b-hear').hidden = !o.id; $('b-hear').textContent = hear;
-  $('b-see').hidden = !!o.id; if (o.see) $('b-see').href = o.see;
+  $('b-hear').hidden = !can; $('b-hear').textContent = hear;
+  $('b-see').hidden = !!can; if (o.see) $('b-see').href = o.see;
   document.querySelectorAll('.names button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.r === k); });
 }
+// The letters move like sound bars: a wave after the slider moves, under the mouse, and while a clip plays.
+var talk = 0;
+function bars(fn){ [].forEach.call(word.children, function(l, i){ l.style.setProperty('--y', fn(i, word.children.length).toFixed(3)); }); }
+function rest(){ bars(function(){ return 1; }); }
+function wave(){
+  if (calm || talk || now) return;
+  [].forEach.call(word.children, function(l, i){
+    setTimeout(function(){ l.style.setProperty('--y', .72); setTimeout(function(){ l.style.setProperty('--y', 1.05); setTimeout(function(){ l.style.setProperty('--y', 1); }, 130); }, 110); }, i * 70);
+  });
+}
+function speak(secs){
+  clearInterval(talk); talk = 0; if (!word) return; rest();
+  if (!secs || calm) return;
+  var till = Date.now() + secs * 1000 + 1200;
+  talk = setInterval(function(){
+    if (Date.now() > till) { clearInterval(talk); talk = 0; rest(); return; }
+    var loud = .1 + .36 * vol.value / 100;
+    bars(function(){ return 1.03 - Math.random() * loud; });
+  }, 130);
+}
+var TAPE = ['From my audition tape', 'Dari rekaman audisi saya'], HEADS = { kosho: TAPE, farid: TAPE, budi1: ['From my Troublemaker recordings', 'Rekaman saya di Troublemaker'], budi: ['From my Troublemaker 2 recordings', 'Rekaman saya di Troublemaker 2'], archie: ['From my Below The Matrix recordings', 'Rekaman saya di Below The Matrix'] };
+// Real recordings. The letters follow the loudness of the recording itself, measured 20 times a second.
+var LINES = {"kosho": [{"t": "Rising Phenomenon!", "f": "kosho-rising-phenomenon", "e": "0258997345424349986767988763210"}, {"t": "Time and reality is more than it seems.", "f": "kosho-time-and-reality", "e": "0379998997888888877655431000000000000024334568986654123589875434433100"}, {"t": "Positivity exists in every possibility.", "f": "kosho-positivity", "e": "059963522696956544233356324556635404673233565543332100"}], "farid": [{"t": "Quick jabs", "id": "Pukulan cepat", "loud": 0, "f": "farid-quick-jabs", "e": "049972000088710001981000059950000589885400000000"}, {"t": "Heavy punches", "id": "Pukulan berat", "loud": 1, "f": "farid-heavy-punches", "e": "01000277888654320000000135567887544432100000243578877763200000056789775311000000011245676598766642100000000"}, {"t": "One full combo", "id": "Satu kombo penuh", "loud": 1, "f": "farid-fight-combo", "e": "04771000004577675210000014676478754100000677679888643100000057889888887421000000000467888889888888885000000000"}], "budi": [{"t": "Ayo dong! Masa gitu doang?", "f": "budi-masa-gitu-doang", "e": "00133321000688896888765400000000000245675675465877667654200000000015506557777766665679886410000000", "en": "Come on! Is that all you've got?", "loud": 1}, {"t": "Kalau berantem jangan sambil overthinking!", "f": "budi-jangan-overthinking", "e": "07887400000000964863888720000000567536754667774765656246637875200000035897389776577777687788860888610000000", "en": "Don't overthink it in the middle of a fight!", "loud": 1}, {"t": "Gak semuanya harus ada keuntungan.", "f": "budi-bantuin-temen", "e": "023377423256556676666656887464600165406557653200000000460677757247867754675386799864000000000", "en": "Not everything has to be about profit.", "loud": 0}], "budi1": [{"t": "Lu aja dari tadi susah payah nangkis pukulan gua, goblok!", "en": "You can barely block my punches, dumbass!", "loud": 1, "f": "budi-nangkis-pukulan", "e": "05656855627651775643571677564322304775457886377317898300000"}, {"t": "Emang dasar anak-anak kontol! Gak bisa lihat orang PDKT dikit napa ya?", "en": "You little dicks! Can't a guy flirt in peace?", "loud": 0, "f": "budi-pdkt-dikit", "e": "078878878658678747780478887604988875000000057578877777477676645402947992888872000"}, {"t": "Kontol!", "en": "Dick!", "loud": 1, "f": "budi-kontol", "e": "022007997641000000"}], "archie": [{"t": "Gue lagi nyantai padahal, eh malah disenggol.", "f": "archie-malah-disenggol", "e": "0444433333310024455556764344420000000000000365435752665666777766315453453105543200000000000013333001344543615777566530000000000685000000000155645447877666788751000000000356767378752005775558988767654000000", "en": "I was just chilling. They started it.", "loud": 0}, {"t": "Salah mulu gue tiap ngomong.", "f": "archie-salah-mulu", "e": "05443477656773652433444432000000000002455562575576624045546752000000048874100000000000003403421435968866554046640000000", "en": "I can't say anything right.", "loud": 0}, {"t": "Aduh, sakit, sakit, sakit!", "f": "archie-aduh-sakit", "e": "36888886777985200000487397079495877820000000646978747766301647888401100008987539998400000027896887774000036779899967630000000", "en": "Ow, ow, ow, that hurts!", "loud": 1}]}, au = null, now = null, linesId = 0, tickId = 0, isId = document.documentElement.lang === 'id';
+function stopLine(){
+  if (!now) return;
+  clearInterval(tickId); au.pause(); now = null; if (word) rest();
+  document.querySelectorAll('.ln').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--w'); });
+  if ($('n-hear')) { $('n-hear').textContent = hearText(); $('b-hear').textContent = hearText(); }
+}
+function playLine(v, i, all){
+  stopLine(); if (dock && !dock.hidden) $('dock-x').click(); if ($('reel-audio')) $('reel-audio').pause();
+  var l = LINES[v][i], mine = now = {}; if (!au) au = new Audio();
+  au.src = P + 'audio/' + l.f + '.mp3'; au.onended = function(){ if (now !== mine) return; if (all && LINES[v][i + 1]) setTimeout(function(){ if (now === mine) playLine(v, i + 1, true); }, 350); else stopLine(); };
+  au.onerror = stopLine;
+  var go = au.play(); if (go) go.catch(function(){ if (now === mine) stopLine(); });
+  document.querySelectorAll('.ln[data-k="' + v + i + '"]').forEach(function(b){ b.setAttribute('aria-pressed', 'true'); });
+  if (all) { $('n-hear').textContent = 'Stop'; $('b-hear').textContent = 'Stop'; }
+  tickId = setInterval(function(){
+    var t = au.currentTime, w = Math.min(100, t / (l.e.length / 20) * 100) + '%';
+    document.querySelectorAll('.ln[data-k="' + v + i + '"]').forEach(function(b){ b.style.setProperty('--w', w); });
+    // A little later for every next letter, so the sound runs through the name.
+    if (!calm && word && current === v.replace('1', '')) bars(function(n){ var e = Number(l.e.charAt(Math.max(0, Math.floor((t + .05) * 20) - n))) || 0; return .58 + e * .052; });
+  }, 50);
+}
+function showLines(){
+  clearTimeout(linesId); linesId = setTimeout(function(){
+    var b = $('n-lines'); b.hidden = !LINES[current]; if (LINES[current] && b.dataset.v !== current) mountLines(b, current);
+  }, 160);
+}
+function mountLines(box, v){
+  box.dataset.v = v; box.textContent = ''; var p = document.createElement('p'); p.textContent = HEADS[v][isId ? 1 : 0]; box.appendChild(p);
+  LINES[v].forEach(function(l, i){
+    var b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'ln' + (l.loud || /!$/.test(l.t) && !l.en ? ' loud' : ''); b.dataset.k = v + i; b.setAttribute('aria-pressed', 'false'); s.lang = l.en || isId && l.id ? 'id' : 'en'; s.textContent = isId && l.id || l.t;
+    if (l.en && !isId) { var m = document.createElement('small'); m.lang = 'en'; m.textContent = l.en; s.appendChild(m); }
+    b.appendChild(s);
+    b.addEventListener('click', function(){ if (b.getAttribute('aria-pressed') === 'true') stopLine(); else playLine(v, i); }); box.appendChild(b);
+  });
+}
+function hearText(){ return AV.hear + ' ' + (current === 'budi' ? 'Budi' : V[current].word); }
+document.querySelectorAll('.lines[data-v]').forEach(function(d){ mountLines(d, d.dataset.v); });
 function glide(to, ms){
   cancelAnimationFrame(raf);
   if (calm) { setVolume(to); return; }
@@ -62,15 +128,27 @@ function glide(to, ms){
     if (!t0 && t) t0 = t;
     var p = t ? Math.min(1, (t - t0) / ms) : 0;
     setVolume(from + (to - from) * (p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2));
-    if (p < 1) raf = requestAnimationFrame(step);
+    if (p < 1) raf = requestAnimationFrame(step); else wave();
   })(0);
 }
 if (vol) {
   vol.addEventListener('input', function(){ cancelAnimationFrame(raf); setVolume(Number(vol.value)); });
-  ['pointerdown','touchstart','keydown'].forEach(function(e){ vol.addEventListener(e, function(){ touched = true; cancelAnimationFrame(raf); }, { passive: true }); });
+  ['pointerdown','touchstart','keydown'].forEach(function(e){ vol.addEventListener(e, function(){ touched = true; cancelAnimationFrame(raf); showLines(); }, { passive: true }); });
   document.querySelectorAll('.names button').forEach(function(b){ b.addEventListener('click', function(){ touched = true; glide(Number(b.dataset.go), 450); }); });
-  var hearNow = function(e){ playDock(V[current].id, V[current].title, V[current].start, e.currentTarget); };
+  var hearNow = function(e){ if (now) { stopLine(); return; } if (LINES[current]) { playLine(current, 0, true); return; } playDock(V[current].id, V[current].title, V[current].start, e.currentTarget, V[current].end); };
+  $('n-pic').addEventListener('click', function(e){ if (V[current].id || LINES[current]) hearNow(e); else window.open(V[current].see, '_blank', 'noopener'); });
+  // Get the other pictures ready once somebody touches the slider.
+  vol.closest('.vol').addEventListener('pointerenter', function(){ Object.keys(V).forEach(function(k){ new Image().src = P + 'img/' + V[k].pic + '.webp'; }); }, { once: true });
   $('n-hear').addEventListener('click', hearNow); $('b-hear').addEventListener('click', hearNow);
+  vol.addEventListener('change', wave);
+  if (!calm && matchMedia('(hover:hover)').matches) {
+    word.addEventListener('pointermove', function(e){
+      if (talk || now) return;
+      var b = [].map.call(word.children, function(l){ return [l.offsetLeft, l.offsetWidth]; }), x = e.clientX - word.getBoundingClientRect().left + b[0][0];
+      bars(function(i){ var d = (x - b[i][0] - b[i][1] / 2) / b[i][1]; return .84 + .22 * Math.exp(-d * d); });
+    });
+    word.addEventListener('pointerleave', function(){ if (!talk && !now) rest(); });
+  }
   phone.addEventListener('change', function(){ setVolume(Number(vol.value)); });
   setVolume(100);
   // Turns itself up once on arrival.
@@ -85,8 +163,8 @@ if (vol) {
     $('reel-t').textContent = clock(on || reel.currentTime ? reel.currentTime : reel.duration);
     rb.textContent = on ? (idn ? 'Jeda' : 'Pause') : (idn ? 'Putar' : 'Play');
   };
-  var showReel = function(){ $('reel').hidden = false; $('reel-note').textContent = AV.reel; rs.setAttribute('aria-label', idn ? 'Posisi' : 'Position'); tick(); };
-  rb.addEventListener('click', function(){ if (reel.paused) { if (!dock.hidden) $('dock-x').click(); reel.play(); rb.focus({ preventScroll: true }); } else reel.pause(); });
+  var showReel = function(){ $('reel-w').hidden = false; $('reel').hidden = false; $('reel-note').textContent = AV.reel; rs.setAttribute('aria-label', idn ? 'Posisi' : 'Position'); tick(); };
+  rb.addEventListener('click', function(){ if (reel.paused) { stopLine(); if (!dock.hidden) $('dock-x').click(); reel.play(); rb.focus({ preventScroll: true }); } else reel.pause(); });
   rs.addEventListener('input', function(){ reel.currentTime = rs.value / 1000 * (reel.duration || 0); tick(); });
   ['play','pause','timeupdate','ended'].forEach(function(e){ reel.addEventListener(e, tick); });
   if (reel.readyState > 0) showReel(); else reel.addEventListener('loadedmetadata', showReel);
@@ -106,8 +184,7 @@ document.querySelectorAll('.th').forEach(function(t){ t.addEventListener('click'
   p.querySelectorAll('.th').forEach(function(o){ o.setAttribute('aria-pressed', o === t); });
 }); });
 document.querySelectorAll('.play').forEach(function(b){ b.addEventListener('click', function(){
-  var start = 0; Object.keys(V).forEach(function(k){ if (V[k].id === b.dataset.id) start = V[k].start; });
-  playDock(b.dataset.id, b.dataset.t, start, b);
+  playDock(b.dataset.id, b.dataset.t, Number(b.dataset.s || 0), b, Number(b.dataset.e || 0));
 }); });
 // Phones: swipe the big picture to go to the next game.
 document.querySelectorAll('.stage .shot').forEach(function(im){
@@ -210,6 +287,35 @@ document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('clic
   var old = b.textContent, done = function(){ b.textContent = b.dataset.done; setTimeout(function(){ b.textContent = old; }, 1800); };
   if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function(){});
 }); });
+
+// Services: a tap picks that project in the quote form.
+document.querySelectorAll('[data-pick]').forEach(function(a){ a.addEventListener('click', function(){ if (form) form.querySelector('select').selectedIndex = Number(a.dataset.pick); }); });
+
+// Script price, from the same prices as the table. Nothing is sent or saved.
+if ($('calc')) (function(){
+  var idn = document.documentElement.lang === 'id', box = $('calc-t'), kind = 'ad', fresh = true, sum = '';
+  var idr = function(n){ return idn ? 'Rp' + n.toLocaleString('de-DE') : 'IDR ' + n.toLocaleString('en-US'); }, usd = function(n){ return 'US$' + n.toLocaleString('en-US'); };
+  var words = function(t){ return t.split(/\s+/).filter(function(w){ return /[\p{L}\p{N}]/u.test(w); }).length; };
+  function count(){
+    var t = box.value, w = words(t), s = 0;
+    t.split(/[.!?\u2026]+|\n+/).forEach(function(x){ var n = words(x); if (n) s += Math.ceil(n / 15); });
+    var n = kind === 'ad' ? w : s, a = idr(n * (kind === 'ad' ? 20000 : 50000)), b = usd(n * (kind === 'ad' ? 2 : 5));
+    var label = kind === 'ad' ? n + (idn ? ' kata' : n === 1 ? ' word' : ' words') : n + (idn ? ' kalimat' : n === 1 ? ' sentence' : ' sentences');
+    $('calc-n').textContent = label + (kind === 'ad' ? (n > 500 ? (idn ? ', paketan bisa nego' : ', bundles are negotiable') : '') : (n > 100 ? (idn ? ', paketan bisa nego' : ', bundles are negotiable') : ''));
+    $('calc-a').textContent = idn ? a : b; $('calc-b').textContent = idn ? 'atau ' + b : 'or ' + a;
+    $('calc-go').disabled = !n; sum = label + ', ' + (idn ? a + ' / ' + b : b + ' / ' + a);
+  }
+  box.addEventListener('focus', function(){ if (fresh) { fresh = false; box.select(); } });
+  box.addEventListener('input', count);
+  document.querySelectorAll('.calc-k button').forEach(function(b){ b.addEventListener('click', function(){
+    kind = b.dataset.k; document.querySelectorAll('.calc-k button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); count();
+  }); });
+  $('calc-go').addEventListener('click', function(){
+    var t = box.value.trim(); if (t.length > 1400) t = t.slice(0, 1400) + (idn ? ' [...] (sisanya saya kirim sebagai file)' : ' [...] (I will attach the rest)');
+    mailTo('mailto:abelasabel21@gmail.com?subject=' + encodeURIComponent(idn ? 'Naskah voice over' : 'Voice over script') + '&body=' + encodeURIComponent((AV.hi || 'Halo Abel,') + '\n\n' + (idn ? 'Ini naskah saya. Perkiraan dari website: ' : 'Here is my script. Estimate from your website: ') + sum + '.\n\n' + t + '\n\n'));
+  });
+  $('calc').hidden = false; count();
+})();
 
 // ---------------------------------------------------------------- phone extras
 var bottom = document.querySelector('.bar'), heroEl = document.querySelector('.hero'), contact = $('contact');
