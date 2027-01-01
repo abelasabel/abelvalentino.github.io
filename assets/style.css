@@ -180,7 +180,7 @@ cite{display:block;margin-top:8px;font-style:normal;font-size:17px;font-weight:4
 main:has(.contact)+.foot .f-top{border-top:3px solid var(--pop)}
 .foot img{width:104px;height:auto;mix-blend-mode:lighten}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 32px}.foot nav a{padding:10px 0;font-weight:700}
-.f-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px}.f-end p{margin:0}
+.f-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px}.f-end p{margin:0}.f-end .pv{flex:1 0 100%;font-size:16px}
 
 /* player */
 /* player: sits flush in the corner, with the name set in that voice's own weight */
@@ -377,6 +377,8 @@ p{text-wrap:pretty}
 .ln::after{content:"";position:absolute;left:0;bottom:0;height:7px;width:var(--w,0%);background:#fff}
 .ln:hover span{text-decoration:underline;text-underline-offset:4px}
 .stage .lines,.fan .lines{margin:18px 0 20px}
+@media (max-width:760px){.vq h1{font-size:7.6vw}}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;align-items:start}@media (max-width:800px){.two2{grid-template-columns:minmax(0,1fr)}}
 .brandv{background:#2F2B3E;color:#fff}.brandv .lines{grid-template-columns:repeat(3,minmax(0,1fr));margin:44px 0 0}.brandv .ln{padding:20px 20px 24px;font-size:22px}.brandv .by{margin:24px 0 28px;font-size:18px;line-height:1.45;font-weight:500;max-width:44em}.brandv .btn{--b:#C9C3E6;--f:var(--dark)}
 @media (max-width:900px){.brandv .lines{grid-template-columns:minmax(0,1fr);margin-top:30px}}
 .fan{background:#FFC83D;color:var(--dark)}.fd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 48px;align-items:start;margin-top:44px}

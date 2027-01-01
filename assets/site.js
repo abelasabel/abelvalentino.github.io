@@ -8,10 +8,26 @@ if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(
   a.setAttribute('href', h.replace(/(^|\/)(#.*)?$/, function(m, s, x){ return s + 'index.html' + (x || ''); }));
 });
 
+// ---------------------------------------------------------------- counting
+// Google Analytics: how many people visit and which buttons they press. Never what somebody types.
+// It loads after the page is ready, only on the real site, and without cookies for visitors from Europe.
+var GA = 'G-89TW2KQFR7', counting = /(^|\.)abelvalentino\.com$/.test(location.hostname) && !navigator.globalPrivacyControl;
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function track(name, more){ if (counting) gtag('event', name, more || {}); }
+if (counting) (function(){
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ') });
+  gtag('js', new Date()); gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var on = false, load = function(){ if (on) return; on = true; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s); };
+  ['pointerdown', 'keydown'].forEach(function(e){ addEventListener(e, load, { once: true, passive: true }); });
+  addEventListener('load', function(){ setTimeout(load, 2500); }); addEventListener('pagehide', load);
+})();
+
 // ---------------------------------------------------------------- player
 var dock = $('dock'), dockIf = $('dock-if'), opener = null;
 function playDock(id, title, start, btn, end){
-  stopLine(); if ($('reel-audio')) $('reel-audio').pause();
+  stopLine(); track('play_video', { video: title }); if ($('reel-audio')) $('reel-audio').pause();
   dockIf.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&start=' + (start || 0) + (end ? '&end=' + end : '');
   speak(end ? end - start : 60);
   // "Budi Raynar, Troublemaker 2" becomes a big Budi and a small Troublemaker 2
@@ -92,6 +108,7 @@ function stopLine(){
 function playLine(v, i, all){
   stopLine(); if (dock && !dock.hidden) $('dock-x').click(); if ($('reel-audio')) $('reel-audio').pause();
   var l = LINES[v][i], mine = now = {}; if (!au) au = new Audio();
+  track('play_voice', { voice: v.replace('1', ''), line: l.f });
   au.src = P + 'audio/' + l.f + '.mp3'; au.onended = function(){ if (now !== mine) return; if (all && LINES[v][i + 1]) setTimeout(function(){ if (now === mine) playLine(v, i + 1, true); }, 350); else stopLine(); };
   au.onerror = stopLine;
   var go = au.play(); if (go) go.catch(function(){ if (now === mine) stopLine(); });
@@ -211,7 +228,7 @@ function makeFacade(el){
   var pb = document.createElement('span'); pb.className = 'pb';
   el.append(fb, img, pb);
   el.addEventListener('click', function(){
-    stopLine(); var box = document.createElement('div'), f = document.createElement('iframe');
+    stopLine(); track('play_video', { video: el.dataset.fb || id }); var box = document.createElement('div'), f = document.createElement('iframe');
     box.className = 'yt';
     f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1';
     f.title = el.getAttribute('aria-label');
@@ -257,18 +274,21 @@ function mailTo(href){
     document.body.appendChild(mbox);
     mbox.addEventListener('click', function(e){ if (e.target === mbox) mbox.close(); });
     mbox.querySelector('.mb-x').addEventListener('click', function(){ mbox.close(); });
+    // The links themselves stay empty, so the message never ends up in the statistics.
+    mbox.querySelector('.mb-g').addEventListener('click', function(e){ e.preventDefault(); track('generate_lead', { way: 'gmail' }); window.open(mbox.gm, '_blank', 'noopener'); });
+    mbox.querySelector('.mb-a').addEventListener('click', function(e){ e.preventDefault(); track('generate_lead', { way: 'email app' }); location.href = mbox.ma; });
     mbox.querySelector('.mb-c').addEventListener('click', function(){
-      var b = this, old = b.textContent;
+      var b = this, old = b.textContent; track('generate_lead', { way: 'copy' });
       if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.text).then(function(){ b.textContent = ML.d; setTimeout(function(){ b.textContent = old; }, 1800); }, function(){});
     });
   }
   var $m = function(s){ return mbox.querySelector(s); };
   $m('h2').textContent = ML.t; $m('.mb-to').textContent = to; $m('.mb-x').textContent = ML.x;
   $m('pre').textContent = body.trim(); $m('pre').hidden = !body; mbox.classList.toggle('msg', !!body);
-  $m('.mb-g').textContent = ML.g; $m('.mb-g').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + (body ? '&body=' + encodeURIComponent(body) : '');
-  $m('.mb-a').textContent = ML.a; $m('.mb-a').href = href;
+  $m('.mb-g').textContent = ML.g; $m('.mb-g').href = 'https://mail.google.com/'; mbox.gm = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + (body ? '&body=' + encodeURIComponent(body) : '');
+  $m('.mb-a').textContent = ML.a; $m('.mb-a').href = 'mailto:' + to; mbox.ma = href;
   $m('.mb-c').textContent = body ? ML.m : ML.c; $m('.mb-c').dataset.text = body ? body.trim() : to;
-  mbox.showModal(); mbox.focus();
+  track('open_email', { subject: su, page: location.pathname }); mbox.showModal(); mbox.focus();
 }
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
@@ -306,7 +326,7 @@ if ($('calc')) (function(){
     $('calc-go').disabled = !n; sum = label + ', ' + (idn ? a + ' / ' + b : b + ' / ' + a);
   }
   box.addEventListener('focus', function(){ if (fresh) { fresh = false; box.select(); } });
-  box.addEventListener('input', count);
+  box.addEventListener('input', count); box.addEventListener('change', function(){ track('use_price_calculator', { kind: kind }); });
   document.querySelectorAll('.calc-k button').forEach(function(b){ b.addEventListener('click', function(){
     kind = b.dataset.k; document.querySelectorAll('.calc-k button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); count();
   }); });
