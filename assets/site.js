@@ -11,8 +11,12 @@ if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(
 // ---------------------------------------------------------------- player
 var dock = $('dock'), dockIf = $('dock-if'), opener = null;
 function playDock(id, title, start, btn){
+  if ($('reel-audio')) $('reel-audio').pause();
   dockIf.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&start=' + (start || 0);
-  $('dock-t').textContent = title; dock.hidden = false; opener = btn; bar();
+  // "Budi Raynar, Troublemaker 2" becomes a big Budi and a small Troublemaker 2
+  var cut = title.indexOf(', '), who = (cut < 0 ? title : title.slice(0, cut)).split(' ')[0];
+  $('dock-n').textContent = who; $('dock-n').className = 'r-' + who.toLowerCase();
+  $('dock-t').textContent = cut < 0 ? '' : title.slice(cut + 2); dock.hidden = false; opener = btn; bar();
 }
 if (dock) $('dock-x').addEventListener('click', function(){ dock.hidden = true; dockIf.src = 'about:blank'; if (opener) opener.focus({ preventScroll: true }); bar(); });
 
@@ -72,7 +76,19 @@ if (vol) {
   // Turns itself up once on arrival.
   if (!location.hash && !calm) { setVolume(0); setTimeout(function(){ if (!touched) glide(100, 2600); }, 500); }
   // Studio reel: the player shows only when demo-reel.mp3 exists next to the main page.
-  var reel = $('reel-audio'), showReel = function(){ reel.hidden = false; $('reel-note').textContent = AV.reel; };
+  var reel = $('reel-audio'), rb = $('reel-b'), rs = $('reel-s'), idn = document.documentElement.lang === 'id';
+  var clock = function(t){ t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
+  var tick = function(){
+    var d = reel.duration || 1, on = !reel.paused;
+    rs.value = reel.currentTime / d * 1000; rs.style.setProperty('--p', reel.currentTime / d * 100 + '%');
+    rs.setAttribute('aria-valuetext', clock(reel.currentTime) + ' / ' + clock(reel.duration));
+    $('reel-t').textContent = clock(on || reel.currentTime ? reel.currentTime : reel.duration);
+    rb.textContent = on ? (idn ? 'Jeda' : 'Pause') : (idn ? 'Putar' : 'Play');
+  };
+  var showReel = function(){ $('reel').hidden = false; $('reel-note').textContent = AV.reel; rs.setAttribute('aria-label', idn ? 'Posisi' : 'Position'); tick(); };
+  rb.addEventListener('click', function(){ if (reel.paused) { if (!dock.hidden) $('dock-x').click(); reel.play(); rb.focus({ preventScroll: true }); } else reel.pause(); });
+  rs.addEventListener('input', function(){ reel.currentTime = rs.value / 1000 * (reel.duration || 0); tick(); });
+  ['play','pause','timeupdate','ended'].forEach(function(e){ reel.addEventListener(e, tick); });
   if (reel.readyState > 0) showReel(); else reel.addEventListener('loadedmetadata', showReel);
 }
 
@@ -149,7 +165,7 @@ if ($('setup')) {
 
 // ---------------------------------------------------------------- email
 // On a computer, a plain email link does nothing when no email app is set up.
-// So every email button opens a small window: Gmail, the email app, or copy. Phones go straight to the email app.
+// So every email button opens a small window: Gmail, the email app, or copy. On phones the email app comes first.
 var ML = document.documentElement.lang === 'id'
   ? { t: 'Email saya', g: 'Buka di Gmail', a: 'Pakai aplikasi email', c: 'Salin alamat email', m: 'Salin isi pesannya', d: 'Tersalin', x: 'Tutup' }
   : { t: 'Email me', g: 'Open in Gmail', a: 'Use your email app', c: 'Copy the address', m: 'Copy the message', d: 'Copied', x: 'Close' };
@@ -157,10 +173,10 @@ var mbox = null;
 function mailTo(href){
   var u = new URL(href), to = decodeURIComponent(u.pathname), q = function(k){ var m = u.search.match(new RegExp('[?&]' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
   var su = q('subject'), body = q('body');
-  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || !window.HTMLDialogElement) { location.href = href; return; }
+  if (!window.HTMLDialogElement) { location.href = href; return; }
   if (!mbox) {
-    mbox = document.createElement('dialog'); mbox.className = 'mbox'; mbox.setAttribute('aria-labelledby', 'mb-t');
-    mbox.innerHTML = '<h2 id="mb-t"></h2><p class="mb-to"></p><pre tabindex="0"></pre><div class="mb-b"><a class="btn mb-g" target="_blank" rel="noopener"></a><a class="btn mb-a" data-go="1"></a><button class="btn mb-c" type="button"></button></div><button class="mb-x" type="button"></button>';
+    mbox = document.createElement('dialog'); mbox.className = 'mbox'; mbox.tabIndex = -1; mbox.setAttribute('aria-labelledby', 'mb-t');
+    mbox.innerHTML = '<div class="mb-in"><div class="mb-h"><h2 id="mb-t"></h2><button class="mb-x" type="button"></button></div><p class="mb-to"></p><pre tabindex="0"></pre><div class="mb-b"><a class="mb-g" target="_blank" rel="noopener"></a><a class="mb-a" data-go="1"></a><button class="mb-c" type="button"></button></div></div>';
     document.body.appendChild(mbox);
     mbox.addEventListener('click', function(e){ if (e.target === mbox) mbox.close(); });
     mbox.querySelector('.mb-x').addEventListener('click', function(){ mbox.close(); });
@@ -171,11 +187,11 @@ function mailTo(href){
   }
   var $m = function(s){ return mbox.querySelector(s); };
   $m('h2').textContent = ML.t; $m('.mb-to').textContent = to; $m('.mb-x').textContent = ML.x;
-  $m('pre').textContent = body.trim(); $m('pre').hidden = !body;
+  $m('pre').textContent = body.trim(); $m('pre').hidden = !body; mbox.classList.toggle('msg', !!body);
   $m('.mb-g').textContent = ML.g; $m('.mb-g').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + (body ? '&body=' + encodeURIComponent(body) : '');
   $m('.mb-a').textContent = ML.a; $m('.mb-a').href = href;
   $m('.mb-c').textContent = body ? ML.m : ML.c; $m('.mb-c').dataset.text = body ? body.trim() : to;
-  mbox.showModal();
+  mbox.showModal(); mbox.focus();
 }
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
@@ -233,7 +249,6 @@ if (YT_API_KEY) {
     .then(function(d){
       if (!d.items || !d.items.length) return;
       $('hd-live').hidden = false;
-      if ($('onair')) { $('onair').classList.add('lit'); $('onair-t').textContent = 'On air'; $('onair-txt').textContent = "I'm live right now. Come say hi."; }
     }).catch(function(){});
 }
 
