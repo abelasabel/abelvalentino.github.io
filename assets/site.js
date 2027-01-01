@@ -60,7 +60,7 @@ function setVolume(v){
   // Android phones buzz a little harder for louder voices.
   if (touched && navigator.vibrate) navigator.vibrate({ archie: 6, kosho: 14, farid: 26, budi: [30, 25, 45] }[k]);
   root.setProperty('--bg', o.bg); root.setProperty('--ink', o.ink);
-  root.setProperty('--pop', o.pop || o.bg); root.setProperty('--knob', o.knob || o.bg);
+  document.documentElement.classList.toggle('kw', k === 'archie'); root.setProperty('--pop', o.pop || o.bg); root.setProperty('--knob', o.knob || o.bg);
   root.setProperty('--rest', o.rest || 'rgba(26,10,2,.2)');
   $('tc').content = o.bg;
   vol.setAttribute('aria-valuetext', o.name + ', ' + o.feel);
