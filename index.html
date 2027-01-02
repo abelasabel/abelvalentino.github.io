@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=95ce7f50">
+<link rel="stylesheet" href="assets/style.css?v=66877e88">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://abelvalentino.com/#site","url":"https://abelvalentino.com/","name":"Abel Valentino","inLanguage":["en","id"]},{"@type":"WebPage","@id":"https://abelvalentino.com/","url":"https://abelvalentino.com/","name":"Abel Valentino | Voice Actor, English / Indonesian","description":"The voice of Budi in Troublemaker. Voice acting and voice over for games, animation and ads, in English or Indonesian. Hear my roles, see my rates and get a quote.","inLanguage":"en","isPartOf":{"@id":"https://abelvalentino.com/#site"},"about":{"@id":"https://abelvalentino.com/#abel"}},{"@type":"Person","@id":"https://abelvalentino.com/#abel","name":"Abel Valentino","alternateName":"abelasabel","url":"https://abelvalentino.com/","image":"https://abelvalentino.com/img/abel-valentino-voice-actor.jpg","email":"mailto:abelasabel21@gmail.com","jobTitle":["Voice actor","Voice over talent","Pengisi suara"],"nationality":{"@type":"Country","name":"Indonesia"},"homeLocation":{"@type":"City","name":"Jakarta"},"description":"Voice actor for games, animation and ads, working in English and Indonesian. Based in Indonesia. The voice of Budi Raynar in the Troublemaker games, Farid Raymond in Garuda Emblem and Kosho in Lokapala.","knowsLanguage":["id","en"],"knowsAbout":["Voice acting","Voice over","Video game voice acting","Character acting","Dubbing","Narration"],"sameAs":["https://www.imdb.com/name/nm16216779/","https://www.youtube.com/@abelasabel","https://www.instagram.com/abelasabel/","https://www.tiktok.com/@abelasabel","https://x.com/abelasabel","https://www.twitch.tv/abelvalentino"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ads and short voice over, per word"},"priceSpecification":{"@type":"UnitPriceSpecification","price":20000,"priceCurrency":"IDR","unitText":"word"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Game, animation and dubbing lines, per sentence"},"priceSpecification":{"@type":"UnitPriceSpecification","price":50000,"priceCurrency":"IDR","unitText":"sentence"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ads and short voice over, per word"},"priceSpecification":{"@type":"UnitPriceSpecification","price":2,"priceCurrency":"USD","unitText":"word"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Game, animation and dubbing lines, per sentence"},"priceSpecification":{"@type":"UnitPriceSpecification","price":5,"priceCurrency":"USD","unitText":"sentence"}}]},{"@type":"VideoGame","name":"Troublemaker","url":"https://store.steampowered.com/app/1498740/","actor":{"@type":"PerformanceRole","characterName":"Budi Raynar","actor":{"@id":"https://abelvalentino.com/#abel"}},"datePublished":"2023-03-31"},{"@type":"VideoGame","name":"Troublemaker 2: Beyond Dream","url":"https://store.steampowered.com/app/2479770/","actor":{"@type":"PerformanceRole","characterName":"Budi Raynar","actor":{"@id":"https://abelvalentino.com/#abel"}},"datePublished":"2025-09-15"},{"@type":"VideoGame","name":"Troublemaker 3: Fallen Dynasty","url":"https://store.steampowered.com/app/3693220/","actor":{"@type":"PerformanceRole","characterName":"Budi Raynar","actor":{"@id":"https://abelvalentino.com/#abel"}}},{"@type":"VideoGame","name":"Garuda Emblem","url":"https://store.steampowered.com/app/3533170/Garuda_Emblem/","actor":{"@type":"PerformanceRole","characterName":"Farid Raymond","actor":{"@id":"https://abelvalentino.com/#abel"}}},{"@type":"VideoGame","name":"Lokapala: Saga of the Six Realms","url":"https://lokapala.games/","actor":{"@type":"PerformanceRole","characterName":"Kosho","actor":{"@id":"https://abelvalentino.com/#abel"}}}]}</script>
 </head>
 <body>
@@ -70,6 +70,12 @@
         <button type="button" data-go="100" data-r="budi" aria-pressed="true">Budi</button>
       </div>
     </div>
+    <div class="reel" id="reel-w">
+      <p id="reel-note">My demo, 3 characters in 38 seconds</p>
+      <div class="rp" id="reel"><button id="reel-b" type="button">Play</button><input id="reel-s" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="reel-t">0:38</span></div>
+      <a class="lnk" id="reel-d" href="demo-reel.mp3" download="Abel Valentino Character Demo.mp3">Download</a>
+      <audio id="reel-audio" preload="none" src="demo-reel.mp3" hidden></audio>
+    </div>
     <div class="now">
       <div class="lines" id="n-lines"><p>From my Troublemaker 2 recordings</p><button type="button" class="ln" aria-pressed="false"><span lang="id">Ayo dong! Masa gitu doang?<small lang="en">Come on! Is that all you&#x27;ve got?</small></span></button><button type="button" class="ln" aria-pressed="false"><span lang="id">Kalau berantem jangan sambil overthinking!<small lang="en">Don&#x27;t overthink it in the middle of a fight!</small></span></button><button type="button" class="ln" aria-pressed="false"><span lang="id">Gak semuanya harus ada keuntungan.<small lang="en">Not everything has to be about profit.</small></span></button></div><noscript><style>.lines{display:none}</style></noscript>
       <button class="npic" id="n-pic" type="button" aria-label="Hear Budi"><img src="img/troublemaker-2-beyond-dream.webp" width="616" height="353" alt="" fetchpriority="high"><span class="pb" aria-hidden="true"></span></button>
@@ -83,11 +89,6 @@
         <a class="lnk" id="n-link" href="https://store.steampowered.com/app/2479770/" target="_blank" rel="noopener">Troublemaker 2 on Steam</a>
       </div>
     </div>
-    <div class="reel" id="reel-w" hidden>
-      <p id="reel-note">Studio reel</p>
-      <div class="rp" id="reel" hidden><button id="reel-b" type="button">Play</button><input id="reel-s" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="reel-t">0:00</span></div>
-      <audio id="reel-audio" preload="metadata" src="demo-reel.mp3" hidden></audio>
-    </div>
   </div>
 </section>
 
@@ -98,9 +99,9 @@
     <p class="lede">5 games and 1 audio drama. Pick one to see what it is and who I play.</p>
     <div class="lib">
       <div class="picks" role="group" aria-label="Pick a game">
-        <button class="g" type="button" data-g="tm3" aria-pressed="true" style="--c:#C9CCD1"><img src="img/troublemaker-3-fallen-dynasty.webp" srcset="img/troublemaker-3-fallen-dynasty-320.webp 320w, img/troublemaker-3-fallen-dynasty.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Troublemaker 3: Fallen Dynasty"><span>Coming soon</span></button>
+        <button class="g" type="button" data-g="tm2" aria-pressed="true" style="--c:#FF5A44"><img src="img/troublemaker-2-beyond-dream.webp" srcset="img/troublemaker-2-beyond-dream-320.webp 320w, img/troublemaker-2-beyond-dream.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Troublemaker 2: Beyond Dream"><span>2025</span></button>
+        <button class="g" type="button" data-g="tm3" aria-pressed="false" style="--c:#C9CCD1"><img src="img/troublemaker-3-fallen-dynasty.webp" srcset="img/troublemaker-3-fallen-dynasty-320.webp 320w, img/troublemaker-3-fallen-dynasty.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Troublemaker 3: Fallen Dynasty"><span>Coming soon</span></button>
         <button class="g" type="button" data-g="ge" aria-pressed="false" style="--c:#5CC8F2"><img src="img/garuda-emblem.webp" srcset="img/garuda-emblem-320.webp 320w, img/garuda-emblem.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Garuda Emblem"><span>Coming soon</span></button>
-        <button class="g" type="button" data-g="tm2" aria-pressed="false" style="--c:#FF5A44"><img src="img/troublemaker-2-beyond-dream.webp" srcset="img/troublemaker-2-beyond-dream-320.webp 320w, img/troublemaker-2-beyond-dream.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Troublemaker 2: Beyond Dream"><span>2025</span></button>
         <button class="g" type="button" data-g="btm" aria-pressed="false" style="--c:#D94FC4"><img src="img/below-the-matrix.webp" srcset="img/below-the-matrix-320.webp 320w, img/below-the-matrix.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Below The Matrix"><span>2025</span></button>
         <button class="g" type="button" data-g="loka" aria-pressed="false" style="--c:#FFC83D"><img src="img/lokapala.webp" srcset="img/lokapala-320.webp 320w, img/lokapala.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Lokapala: Saga of the Six Realms"><span>2024</span></button>
         <button class="g" type="button" data-g="tm1" aria-pressed="false" style="--c:#F8762B"><img src="img/troublemaker-raise-your-gang.webp" srcset="img/troublemaker-raise-your-gang-320.webp 320w, img/troublemaker-raise-your-gang.webp 616w" sizes="(max-width:760px) 30vw, 16vw" width="616" height="353" loading="lazy" decoding="async" alt="Troublemaker: Raise Your Gang"><span>2023</span></button>
@@ -203,6 +204,18 @@
   </div>
 </section>
 
+<!-- ACTING SAMPLES: not released roles, says so on the page -->
+<section class="sec actv" id="samples" style="--c:#F8762B">
+  <div class="in">
+    <h2 class="h2">Acting samples</h2>
+    <p class="lede">4 in English and 1 in Indonesian. Sad, angry, funny and fighting.</p>
+    <div class="lines" data-v="acten"></div>
+    <div class="lines" data-v="actid"></div>
+    <p class="by">These are samples, not released roles. The 3 Idiots scene is my own practice, not an official dub.</p>
+    <a class="btn" href="#quote" data-pick="0">Tell me about your character</a>
+  </div>
+</section>
+
 <!-- BRAND SAMPLES: practice reads, never shown as client work -->
 <section class="sec brandv" id="brand-voice" style="--c:#C9C3E6">
   <div class="in">
@@ -211,6 +224,37 @@
     <div class="lines" data-v="brand"></div>
     <p class="by">These are samples, not paid work. The scripts are a CIMB Niaga XTRA Dana ad, and the Tolak Angin ad from the Wonder Voiceover Challenge 2026. Neither company hired me for them.</p>
     <a class="btn" href="#quote" data-pick="3">Send me your script</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="in">
+    <h2 class="h2">What I can do for you</h2>
+    <dl class="serv">
+      <div class="go"><dt><a href="#quote" data-pick="0">Games and characters</a></dt><dd>Leads, side characters and battle shouts. I've voiced Budi, Farid and Kosho.</dd></div>
+      <div class="go"><dt><a href="#quote" data-pick="3">Voice over for ads</a></dt><dd>TV, radio and social media ads, in Indonesian or English.</dd></div>
+      <div class="go"><dt><a href="#quote" data-pick="2">Dubbing</a></dt><dd>Indonesian or English dubbing for animation, series, films and YouTube videos.</dd></div>
+      <div class="go"><dt><a href="#quote" data-pick="1">Animation and audio drama</a></dt><dd>Character acting for animation, shorts and audio dramas like Below The Matrix.</dd></div>
+      <div class="go"><dt><a href="#quote" data-pick="4">Narration and eLearning</a></dt><dd>Explainers, company videos, courses and documentaries.</dd></div>
+      <div><dt>Remote or in person</dt><dd>I record on my own setup and send the files, or come to your studio. You can direct me live either way. I'm based in Jakarta.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CLIPS -->
+<section class="sec dark" id="clips">
+  <div class="in">
+    <h2 class="h2">14 million views of Budi</h2>
+    <p class="lede">Played by Windah Basudara, MiawAug and Obit. It's mostly him getting into fights. I encourage it.</p>
+    <div class="grid rail">
+      <article class="vc"><button class="yt" type="button" data-id="_WNj2yVFqIA" data-fb="Windah Basudara"></button><p class="num">6.7M views</p><p class="who">Windah Basudara</p><h3>AKHIRNYA GAME MURID PREMAN BUATAN INDONESIA INI RILIS! Troublemaker</h3><p>Playing the 2022 demo, before the full game was out.</p></article>
+      <article class="vc"><button class="yt" type="button" data-id="D5o7P1zn5Zg" data-fb="MiawAug"></button><p class="num">5M views</p><p class="who">MiawAug</p><h3>Jadi Jagoan Sekolah Ala GTA Neh</h3><p>Part 1 of his full playthrough.</p></article>
+      <article class="vc"><button class="yt" type="button" data-id="26HM_KgpRWk" data-fb="Obit"></button><p class="num">2.3M views</p><p class="who">Obit</p><h3>KISAH ANAK SMA YANG SUKA BERANTEM!</h3><p>Part 1 of his playthrough.</p></article>
+      <article class="vc"><button class="yt" type="button" data-id="IB7CzhQdbDI" data-fb="Muse Indonesia"></button><p class="who">Muse Indonesia, 327K views</p><h3>KEPOIN PENGISI SUARA DARI GAME TROUBLEMAKER</h3><p>An interview with the voices of Budi, Sophia and Boby, hosted by Ryota Stewart.</p></article>
+      <article class="vc"><button class="yt" type="button" data-id="VeBujexI5gA" data-fb="Me and Sophia"></button><p class="who">My channel, 220K views</p><h3>BUDI DAN SOPHIA MAIN TROUBLEMAKER BARENG!!</h3><p>2 voice actors play their own game.</p></article>
+      <article class="vc"><button class="yt" type="button" data-id="j17qmuyKDss" data-fb="Kureiji Ollie"></button><p class="who">Hololive ID clip, 68K views</p><h3>Ollie pamer soundboard dari pengisi suara Troublemaker</h3><p>Hololive ID's Kureiji Ollie shows off the soundboard she got from me.</p></article>
+    </div>
   </div>
 </section>
 
@@ -228,37 +272,6 @@
         <div class="lines" data-v="herox"></div>
         <p class="by">Organised, mixed and edited by <a href="https://www.youtube.com/watch?v=xSkoqtzyG0g" target="_blank" rel="noopener">AUSHAV</a>, 2025. To Be Hero X belongs to BeDream, Bilibili and Aniplex.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="sec" id="services">
-  <div class="in">
-    <h2 class="h2">What I can do for you</h2>
-    <dl class="serv">
-      <div class="go"><dt><a href="#quote" data-pick="0">Games and characters</a></dt><dd>Leads, side characters and battle shouts. I've voiced Budi, Farid and Kosho.</dd></div>
-      <div class="go"><dt><a href="#quote" data-pick="3">Voice over for ads</a></dt><dd>TV, radio and social media ads, in Indonesian or English.</dd></div>
-      <div class="go"><dt><a href="#quote" data-pick="2">Dubbing</a></dt><dd>Indonesian or English dubbing for animation, series, films and YouTube videos.</dd></div>
-      <div class="go"><dt><a href="#quote" data-pick="1">Animation and audio drama</a></dt><dd>Character acting for animation, shorts and audio dramas like Below The Matrix.</dd></div>
-      <div class="go"><dt><a href="#quote" data-pick="4">Narration and eLearning</a></dt><dd>Explainers, company videos, courses and documentaries.</dd></div>
-      <div><dt>Remote or in person</dt><dd>I record on my own setup and send the files, or come to your studio. You can direct me live either way. I'm based between Jakarta and Singapore.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- CLIPS -->
-<section class="sec dark" id="clips">
-  <div class="in">
-    <h2 class="h2">14 million views of Budi</h2>
-    <p class="lede">Played by Windah Basudara, MiawAug and Obit. It's mostly him getting into fights. I encourage it.</p>
-    <div class="grid rail">
-      <article class="vc"><button class="yt" type="button" data-id="_WNj2yVFqIA" data-fb="Windah Basudara"></button><p class="num">6.7M views</p><p class="who">Windah Basudara</p><h3>AKHIRNYA GAME MURID PREMAN BUATAN INDONESIA INI RILIS! Troublemaker</h3><p>Playing the 2022 demo, before the full game was out.</p></article>
-      <article class="vc"><button class="yt" type="button" data-id="D5o7P1zn5Zg" data-fb="MiawAug"></button><p class="num">5M views</p><p class="who">MiawAug</p><h3>Jadi Jagoan Sekolah Ala GTA Neh</h3><p>Part 1 of his full playthrough.</p></article>
-      <article class="vc"><button class="yt" type="button" data-id="26HM_KgpRWk" data-fb="Obit"></button><p class="num">2.3M views</p><p class="who">Obit</p><h3>KISAH ANAK SMA YANG SUKA BERANTEM!</h3><p>Part 1 of his playthrough.</p></article>
-      <article class="vc"><button class="yt" type="button" data-id="IB7CzhQdbDI" data-fb="Muse Indonesia"></button><p class="who">Muse Indonesia, 327K views</p><h3>KEPOIN PENGISI SUARA DARI GAME TROUBLEMAKER</h3><p>An interview with the voices of Budi, Sophia and Boby, hosted by Ryota Stewart.</p></article>
-      <article class="vc"><button class="yt" type="button" data-id="VeBujexI5gA" data-fb="Me and Sophia"></button><p class="who">My channel, 220K views</p><h3>BUDI DAN SOPHIA MAIN TROUBLEMAKER BARENG!!</h3><p>2 voice actors play their own game.</p></article>
-      <article class="vc"><button class="yt" type="button" data-id="j17qmuyKDss" data-fb="Kureiji Ollie"></button><p class="who">Hololive ID clip, 68K views</p><h3>Ollie pamer soundboard dari pengisi suara Troublemaker</h3><p>Hololive ID's Kureiji Ollie shows off the soundboard she got from me.</p></article>
     </div>
   </div>
 </section>
@@ -350,7 +363,7 @@
     <div class="about">
       <div class="about-t">
         <p class="quote">"Both loveable and hateable, sometimes questionable."</p>
-        <p>I'm a voice actor and indie VTuber based between Jakarta and Singapore, working in Indonesian and English. I got Budi Raynar off a casting call somebody reposted onto my feed. 3 games later, he's still mine.</p>
+        <p>I'm a voice actor and indie VTuber based in Jakarta, working in Indonesian and English. I got Budi Raynar off a casting call somebody reposted onto my feed. 3 games later, he's still mine.</p>
         <p>My natural register sits between friendly and furious. Directors usually book me for characters who feel like real people having a very bad day.</p>
         <p>Off the mic I stream to the #Abelive community, sing covers, and play the games I've voiced. In the day I do business development for an events agency in Singapore, so I read contracts before I sign them and I know what a KPI is.</p>
         <dl class="facts">
@@ -375,12 +388,12 @@
     <h2 class="h2">Before you ask</h2>
     <div class="faq">
       <details><summary>How much does an Indonesian voice actor cost?</summary><p class="a">Ads and short voice over are US$2 per word, or IDR 20,000 if you pay in rupiah. Game, animation and dubbing lines are US$5 per sentence, or IDR 50,000. Full games, narration and eLearning get their own quote, so send me the script or the line count.</p></details>
-      <details><summary>Do you voice in English as well as Indonesian?</summary><p class="a">Yes. Kosho speaks English on this page, so you can hear it for yourself.</p></details>
+      <details><summary>Do you voice in English as well as Indonesian?</summary><p class="a">Yes. There are 4 English acting samples on this page, and Kosho speaks English too.</p></details>
       <details><summary>What kind of projects do you take?</summary><p class="a">Games, animation, dubbing, commercials, narration and eLearning, plus audio dramas. If you're not sure it fits, ask me.</p></details>
       <details><summary>How do I hire you?</summary><p class="a">Send me the project, the language, the number of words or lines, where it will be used and your deadline. I reply with a price and a date, and we start from there.</p></details>
       <details><summary>How long does it take?</summary><p class="a">Usually 1 week. Tell me if you need it sooner.</p></details>
       <details><summary>Can I direct the session live?</summary><p class="a">Yes. I do live-directed sessions in person, online or remote.</p></details>
-      <details><summary>Can I hear a demo?</summary><p class="a">Yes. Use the slider at the top of this page to hear me in the games. My studio reel is coming soon.</p></details>
+      <details><summary>Can I hear a demo?</summary><p class="a">Yes. My 38 second demo is at the top of this page, and you can download it. The slider has more lines from each game.</p></details>
       <details><summary>Can you be used for an AI voice?</summary><p class="a">No. I don't support AI voices, and nobody has permission to clone mine.</p></details>
     </div>
   </div>
@@ -446,7 +459,7 @@
   <div class="dk-h"><p><b id="dock-n"></b><span id="dock-t"></span></p><button id="dock-x" type="button">Close</button></div>
   <iframe id="dock-if" title="Now playing" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
 </div>
-<script>window.AV={"p": "", "main": 1, "hear": "Hear", "reel": "Studio reel, English and Indonesian", "hi": "Hi Abel,", "voices": {"archie": {"word": "Archie", "name": "Archie", "feel": "Close and quiet", "bg": "#2F2B3E", "ink": "#FFFFFF", "pop": "#C9C3E6", "rest": "rgba(255,255,255,.25)", "part": "Supporting role in Below The Matrix, an Indonesian audio drama by LiuVerdea.", "desc": "A quiet, dialogue-paced episode around the Neo-Vortex street gang. About as far from Budi as it gets.", "pic": "below-the-matrix", "id": "pNLjrBs1XxQ", "start": 259, "end": 280, "title": "Archie, Below The Matrix", "link": "https://www.youtube.com/playlist?list=PLkJPut-yMAm_WyavZQ4EBNHQ9BXYrvokY", "linkText": "The whole series"}, "kosho": {"word": "Kosho", "name": "Kosho", "feel": "Heavy and slow", "bg": "#FFC83D", "ink": "#1A0A02", "part": "Support hero in Lokapala by Anantarupa Studios, 2024.", "desc": "The Unconquered Wisdom. A young wanderer who rises against the unjust, inspired by Ajnagarbha, the Javanese monk of the Medang kingdom.", "pic": "lokapala", "id": "UrKaIC9e9Fw", "start": 4, "end": 21, "title": "Kosho, Lokapala trailer", "link": "https://lokapala.games/", "linkText": "Lokapala"}, "farid": {"word": "Farid", "name": "Farid Raymond", "feel": "Stubborn and funny", "bg": "#5CC8F2", "ink": "#1A0A02", "part": "Lead in Garuda Emblem by Team Batalion and Vifth Floor. Coming soon to Steam.", "desc": "The new student at UNION, a campus overrun by thugs. A hand-drawn beat 'em up where he fights back with his fists and whatever is lying around.", "pic": "garuda-emblem", "id": "", "start": 0, "title": "Farid, Garuda Emblem", "see": "https://store.steampowered.com/app/3533170/Garuda_Emblem/", "link": "https://store.steampowered.com/app/3773640/Garuda_Emblem_Demo/", "linkText": "Free demo on Steam"}, "budi": {"word": "BUDI", "name": "Budi Raynar", "feel": "Loud and angry", "bg": "#F8762B", "ink": "#1A0A02", "part": "Lead in Troublemaker (2023) and Troublemaker 2 (2025) by Gamecom Team. Back in Troublemaker 3: Fallen Dynasty.", "desc": "A street brawler sent to Cipta Wiyata high school instead of jail, who fights his way up the school tournament. I voice him in Indonesian.", "pic": "troublemaker-2-beyond-dream", "id": "GsVWgvgdgFY", "start": 56, "end": 67, "title": "Budi Raynar, Troublemaker 2", "link": "https://store.steampowered.com/app/2479770/", "linkText": "Troublemaker 2 on Steam"}}};</script>
-<script src="assets/site.js?v=383320bb"></script>
+<script>window.AV={"p": "", "main": 1, "hear": "Hear", "hi": "Hi Abel,", "voices": {"archie": {"word": "Archie", "name": "Archie", "feel": "Close and quiet", "bg": "#2F2B3E", "ink": "#FFFFFF", "pop": "#C9C3E6", "rest": "rgba(255,255,255,.25)", "part": "Supporting role in Below The Matrix, an Indonesian audio drama by LiuVerdea.", "desc": "A quiet, dialogue-paced episode around the Neo-Vortex street gang. About as far from Budi as it gets.", "pic": "below-the-matrix", "id": "pNLjrBs1XxQ", "start": 259, "end": 280, "title": "Archie, Below The Matrix", "link": "https://www.youtube.com/playlist?list=PLkJPut-yMAm_WyavZQ4EBNHQ9BXYrvokY", "linkText": "The whole series"}, "kosho": {"word": "Kosho", "name": "Kosho", "feel": "Heavy and slow", "bg": "#FFC83D", "ink": "#1A0A02", "part": "Support hero in Lokapala by Anantarupa Studios, 2024.", "desc": "The Unconquered Wisdom. A young wanderer who rises against the unjust, inspired by Ajnagarbha, the Javanese monk of the Medang kingdom.", "pic": "lokapala", "id": "UrKaIC9e9Fw", "start": 4, "end": 21, "title": "Kosho, Lokapala trailer", "link": "https://lokapala.games/", "linkText": "Lokapala"}, "farid": {"word": "Farid", "name": "Farid Raymond", "feel": "Stubborn and funny", "bg": "#5CC8F2", "ink": "#1A0A02", "part": "Lead in Garuda Emblem by Team Batalion and Vifth Floor. Coming soon to Steam.", "desc": "The new student at UNION, a campus overrun by thugs. A hand-drawn beat 'em up where he fights back with his fists and whatever is lying around.", "pic": "garuda-emblem", "id": "", "start": 0, "title": "Farid, Garuda Emblem", "see": "https://store.steampowered.com/app/3533170/Garuda_Emblem/", "link": "https://store.steampowered.com/app/3773640/Garuda_Emblem_Demo/", "linkText": "Free demo on Steam"}, "budi": {"word": "BUDI", "name": "Budi Raynar", "feel": "Loud and angry", "bg": "#F8762B", "ink": "#1A0A02", "part": "Lead in Troublemaker (2023) and Troublemaker 2 (2025) by Gamecom Team. Back in Troublemaker 3: Fallen Dynasty.", "desc": "A street brawler sent to Cipta Wiyata high school instead of jail, who fights his way up the school tournament. I voice him in Indonesian.", "pic": "troublemaker-2-beyond-dream", "id": "GsVWgvgdgFY", "start": 56, "end": 67, "title": "Budi Raynar, Troublemaker 2", "link": "https://store.steampowered.com/app/2479770/", "linkText": "Troublemaker 2 on Steam"}}};</script>
+<script src="assets/site.js?v=40844dde"></script>
 </body>
 </html>
